@@ -1,0 +1,20 @@
+# Server settings for the portfolio site (LiteSpeed/Apache reads this file).
+# Each block is wrapped so an unsupported module is skipped instead of breaking the site.
+
+# Custom page for missing files
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+    # Tell browsers to always use HTTPS for this site for one year
+    Header always set Strict-Transport-Security "max-age=31536000"
+    # Do not guess file types
+    Header always set X-Content-Type-Options "nosniff"
+    # Send only the site address (not the full page address) to other sites
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Block the site from being shown inside another site's frame
+    Header always set X-Frame-Options "DENY"
+    # Turn off browser features the site does not use
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Only load scripts, styles and images from this site; the contact form may post to Web3Forms
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>

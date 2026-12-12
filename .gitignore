@@ -1,0 +1,14 @@
+# Large original photos and scans kept locally; the site uses the resized copies in img/
+img/original-size/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets (none should be needed; the Web3Forms access key is public by design)
+.env
+*.pem
+*.key

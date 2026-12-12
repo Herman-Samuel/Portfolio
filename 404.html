@@ -1,0 +1,61 @@
+<!--
+    Page shown when a page on the site is not found (set up through .htaccess)
+    Uses root-relative paths because it can be served from any address
+    Author: Samuel Herman
+-->
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | Samuel R. Herman</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+        <div class="header-background">
+        <div class="header-area">
+            <div class="header-logo"><a class="header-logo-link link" href="/index.html" aria-label="Home"></a></div>
+            <div id="theme-container">
+                <p>Dark</p>
+                <button type="button" class="light-dark-toggle" role="switch" aria-checked="false" aria-label="Light mode"></button>
+                <p>Light</p>
+            </div>
+            <button type="button" class="toggle-container" aria-label="Menu" aria-expanded="false" aria-controls="burger-menu">
+                <span class="header-toggle-btn burger-open"></span>
+                <span class="header-toggle-btn burger-close"></span>
+            </button>
+        </div>
+        <nav id="burger-menu">
+            <ul class="menu-ul">
+                <li><a href="/index.html" class="link">HOME</a></li>
+                <li><a href="/pages/about-me.html" class="link">ABOUT ME</a></li>
+                <li><a href="/pages/projects.html" class="link">PROJECTS</a></li>
+                <li><a href="/pages/resume.html" class="link">RESUME</a></li>
+            </ul>
+        </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="desktop-row"><h1>Page Not Found</h1></div>
+        <div class="desktop-column">
+            <p>Sorry, that page does not exist.</p>
+            <h2><a href="/index.html" class="link">Back to the home page</a></h2>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer">
+            <p><a href="/index.html#name">Message Me Via The<br><strong>Contact Form</strong><br></a></p>
+        </div>
+        <p>Site Designed &amp; Developed by:<br>Samuel Herman</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
