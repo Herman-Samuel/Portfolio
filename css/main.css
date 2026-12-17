@@ -10,10 +10,9 @@
     --baseFont: white;
     --htmlBackground: rgb(83, 83, 83);
     --headerBackground: rgb(43, 43, 43);
-    /* Brand reds, lightened in dark mode so headings and menu links pass WCAG contrast */
-    --linkNormal: #ff8a8a;
-    --linkHover: #ffb3b3;
-    --linkActive: #ffd6d6;
+    --linkNormal: rgb(250, 49, 49);
+    --linkHover: rgb(160, 0, 0);
+    --linkActive: rgb(99, 0, 0);
     --pageHeading: var(--linkNormal);
 
     --lightModeFont: black;
@@ -27,10 +26,7 @@
 html.light-mode {
     --htmlBackground: var(--lightModeBackground);
     --baseFont: var(--lightModeFont);
-    /* Darker reds and link hover for the light background */
-    --linkNormal: #990000;
-    --linkHover: #660000;
-    --linkActive: #400000;
+    /* Link hover color for the light background (the brand reds are the same in both themes) */
     --bodyLinkHover: #555555;
 }
 
@@ -1191,6 +1187,19 @@ main a,
 footer a {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* Home page tagline under the name */
+.tagline {
+    font-size: 2rem;
+    line-height: 1.5;
+    margin: 0 15px 10px;
+}
+
+@media only screen and (min-width: 1024px) {
+    .tagline {
+        font-size: 2.4rem;
+    }
 }
 
 /* Respect the visitor's reduced-motion setting: no logo animation, no slow transitions */
