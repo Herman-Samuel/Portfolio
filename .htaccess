@@ -5,8 +5,10 @@
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
-    # Tell browsers to always use HTTPS for this site for one year
-    Header always set Strict-Transport-Security "max-age=31536000"
+    # Tell browsers to always use HTTPS for this site. Starts at 5 minutes so a mistake
+    # (for example a lapsed certificate) clears quickly. After the live site is confirmed
+    # to work over HTTPS, raise it to one year: max-age=31536000
+    Header always set Strict-Transport-Security "max-age=300"
     # Do not guess file types
     Header always set X-Content-Type-Options "nosniff"
     # Send only the site address (not the full page address) to other sites

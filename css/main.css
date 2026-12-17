@@ -646,6 +646,12 @@ h3 {
 
 .long-paragraph {
     text-align: left;
+    /* Indent of the first line, and a blank line between paragraphs (replaces the old <br><br> and &nbsp; spacing) */
+    text-indent: 1.5em;
+}
+
+.long-paragraph + .long-paragraph {
+    margin-top: 1.15em;
 }
 
 
