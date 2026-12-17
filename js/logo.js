@@ -14,7 +14,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to set the flag for internal link
     const setInternalLinkFlag = () => {
-        sessionStorage.setItem('internalLink', 'true');
+        try {
+            sessionStorage.setItem('internalLink', 'true');
+        } catch (e) {
+            // Storage blocked: the intro may replay on the next page, which is harmless
+        }
     }
 
     links.forEach(link => {
@@ -30,7 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Check if there's a navigation entry and its type
     if (navigationEntries.length > 0) {
         const navigationType = navigationEntries[0].type;
-        const internalLink = sessionStorage.getItem('internalLink');
+        let internalLink = null;
+        try {
+            internalLink = sessionStorage.getItem('internalLink');
+        } catch (e) {
+            // Storage blocked: treat it as a first visit
+        }
 
         // Play the animation only if it's an initial navigation
         // (not reload or back/forward or internal site link)
@@ -51,5 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100);
     }
 
-    sessionStorage.removeItem('internalLink');
+    try {
+        sessionStorage.removeItem('internalLink');
+    } catch (e) {
+        // Storage blocked: nothing to clear
+    }
 });

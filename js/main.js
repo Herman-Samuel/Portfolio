@@ -60,14 +60,24 @@ let html = document.querySelector("html");
 
 // On load: apply theme from localStorage
 document.addEventListener("DOMContentLoaded", function () {
-    let theme = localStorage.getItem("theme") || "dark";
+    let theme = "dark";
+    try {
+        theme = localStorage.getItem("theme") || "dark";
+    } catch (e) {
+        // Storage can be blocked by the browser; the site then stays in dark mode
+    }
     applyTheme(theme);
 });
 
 lightDarkToggle.addEventListener("click", function () {
-    let currentTheme = localStorage.getItem("theme") || "dark";
+    // Read the current theme from the page, so the switch works even if storage is blocked
+    let currentTheme = html.classList.contains("light-mode") ? "light" : "dark";
     let newTheme = currentTheme === "dark" ? "light" : "dark";
-    localStorage.setItem("theme", newTheme);
+    try {
+        localStorage.setItem("theme", newTheme);
+    } catch (e) {
+        // Not saved for the next visit, but the theme still changes now
+    }
     applyTheme(newTheme);
 });
 

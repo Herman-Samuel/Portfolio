@@ -43,6 +43,8 @@ html {
     background-color: var(--htmlBackground);
     font-size: 62.5%;
     color: var(--baseFont);
+    /* Keeps focused or linked elements from landing under the fixed header */
+    scroll-padding-top: 150px;
 }
 
 body {

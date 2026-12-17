@@ -69,7 +69,7 @@ This is a static site with no build step. Clone the repository and open `index.h
 
 ## Related project
 
-[Home Lab Infrastructure](https://github.com/Herman-Samuel/homelab-infrastructure): a segmented, enterprise-style home network built with OPNsense, with full change-management documentation.
+[Home Lab Infrastructure](https://github.com/Herman-Samuel/homelab-infrastructure): a segmented, enterprise-style home network built with OPNsense, with change-management documentation.
 
 ## Contact
 
