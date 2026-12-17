@@ -11,20 +11,31 @@ document.addEventListener("DOMContentLoaded", function () {
     const submitButton = contactForm.querySelector('[type="submit"]');
     let hideTimer = null;
 
-    // Shows a message in the success or error style, then hides it again
+    // Shows a message in the success or error style. Pass hideAfterMs to hide it
+    // later; errors stay until the next submit so they can be read at any pace.
     function showMessage(text, type, hideAfterMs) {
-        clearTimeout(hideTimer);
+        clearMessage();
         responseMessage.textContent = text; // textContent, so the reply is never treated as HTML
-        responseMessage.classList.remove("success", "error");
         responseMessage.classList.add(type, "show");
-        hideTimer = setTimeout(function () {
-            responseMessage.textContent = "";
-            responseMessage.classList.remove("success", "error", "show");
-        }, hideAfterMs);
+        if (hideAfterMs) {
+            hideTimer = setTimeout(clearMessage, hideAfterMs);
+        }
+    }
+
+    function clearMessage() {
+        clearTimeout(hideTimer);
+        responseMessage.textContent = "";
+        responseMessage.classList.remove("success", "error", "show");
     }
 
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
+
+        // Ignore a second submit while one is still being sent
+        if (submitButton.disabled) {
+            return;
+        }
+        clearMessage();
 
         const formData = {
             name: document.getElementById("name").value,
@@ -34,7 +45,9 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         // Uses Web3Forms form to email service. A Web3Forms access key is meant
-        // to be public; restrict it to samuelrherman.com in the Web3Forms dashboard.
+        // to be public (it can only send email to my address). Restricting it to
+        // one domain is a paid Web3Forms feature, so on the free plan anyone with
+        // the key could send me messages; the botcheck field only stops simple bots.
         const apiEndpoint = "https://api.web3forms.com/submit";
         formData.access_key = "11bdb9f1-9596-4786-878f-e998f40963a5";
 
@@ -56,16 +69,16 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(function (result) {
                 if (result.ok && result.data.success === true) {
                     contactForm.reset();
-                    showMessage("Thank you! Your message was sent.", "success", 5000);
+                    showMessage("Thank you! Your message was sent.", "success", 10000);
                 } else {
                     // Rejected by Web3Forms: keep the visitor's text so nothing is lost
                     console.error("Contact form rejected:", result.data && result.data.message);
-                    showMessage("Your message was not sent. Please try again later.", "error", 6000);
+                    showMessage("Your message was not sent. Please try again later.", "error");
                 }
             })
             .catch(function (error) {
                 console.error("Error:", error);
-                showMessage("Error submitting the form. Please check your connection and try again.", "error", 6000);
+                showMessage("Error submitting the form. Please check your connection and try again.", "error");
             })
             .finally(function () {
                 submitButton.disabled = false;

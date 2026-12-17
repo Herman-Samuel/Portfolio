@@ -20,6 +20,10 @@ document.addEventListener("DOMContentLoaded", function(){
 
         // Show the image at the given index
         images[index].classList.add("active");
+
+        // Start loading the neighbouring images now so the next/previous click is not blank
+        images[(index + 1) % images.length].loading = "eager";
+        images[(index - 1 + images.length) % images.length].loading = "eager";
     }
 
     // Event listener ofr the previous button

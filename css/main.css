@@ -10,22 +10,28 @@
     --baseFont: white;
     --htmlBackground: rgb(83, 83, 83);
     --headerBackground: rgb(43, 43, 43);
-    --linkNormal: rgb(250, 49, 49);
-    --linkHover: rgb(160, 0, 0);
-    --linkActive: rgb(99, 0, 0);
+    /* Brand reds, lightened in dark mode so headings and menu links pass WCAG contrast */
+    --linkNormal: #ff8a8a;
+    --linkHover: #ffb3b3;
+    --linkActive: #ffd6d6;
     --pageHeading: var(--linkNormal);
 
     --lightModeFont: black;
     --lightModeBackground: white;
     --lightModeHeader: rgb(177, 177, 177);
 
-    --bodyLinkHover: var(--lightModeHeader);
+    --bodyLinkHover: #e6e6e6;
 }
 
 /* LIGHT MODE STYLES *****************************************************************************/
 html.light-mode {
     --htmlBackground: var(--lightModeBackground);
-    --baseFont: var(--lightModeFont);   
+    --baseFont: var(--lightModeFont);
+    /* Darker reds and link hover for the light background */
+    --linkNormal: #990000;
+    --linkHover: #660000;
+    --linkActive: #400000;
+    --bodyLinkHover: #555555;
 }
 
 html.light-mode header {
@@ -625,7 +631,7 @@ main * {
     margin: 0;
 }
 
-h1 {
+h1, .contact-heading {
     font-size: 5rem;
     line-height: 71px;
     text-shadow: -3px 3px 3px black;
@@ -770,14 +776,6 @@ textarea {
   margin-right: auto;
 }
 
-#responseMessage.success {
-  color: #008000; /* Green background for success */
-}
-
-#responseMessage.error {
-  color: #FF0000; /* Red background for errors */
-}
-
 #responseMessage.show {
   opacity: 1;
 }
@@ -838,7 +836,7 @@ textarea {
 
 /*RESUME PAGE STYLES *****************************************************************************/
 #resume {
-    width: 98vw;
+    width: 98%;
     margin: 0 auto;
     object-fit: contain;
     border: 1px solid #000000;
@@ -909,7 +907,7 @@ footer {
         margin-top: 45px;
     }
 
-    h1 {
+    h1, .contact-heading {
         font-size: 4rem;
         line-height: 50px;
     }
@@ -1033,7 +1031,7 @@ footer {
         margin: 0;
     }
 
-    h1 {
+    h1, .contact-heading {
         font-size: 7rem;
         line-height: 85px;
     }
@@ -1163,6 +1161,36 @@ html.light-mode #responseMessage.error {
 [type="submit"]:disabled {
     opacity: 0.6;
     cursor: wait;
+}
+
+/* Form fields: readable typed text and borders in both themes */
+.feedback-input {
+    border-color: #b0b0b0;
+}
+
+.feedback-input::placeholder {
+    color: #d0d0d0;
+    opacity: 1;
+}
+
+html.light-mode .feedback-input {
+    color: #000000;
+    border-color: #767676;
+}
+
+html.light-mode .feedback-input::placeholder {
+    color: #595959;
+}
+
+html.light-mode .feedback-input:focus {
+    border-color: #000000;
+}
+
+/* Links in the page body and footer are underlined so they are not identified by color alone */
+main a,
+footer a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* Respect the visitor's reduced-motion setting: no logo animation, no slow transitions */

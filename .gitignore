@@ -8,7 +8,7 @@ desktop.ini
 .vscode/
 .idea/
 
-# Secrets (none should be needed; the Web3Forms access key is public by design)
+# Secrets (none should be needed; the Web3Forms access key is public by design, see js/contact.js)
 .env
 *.pem
 *.key

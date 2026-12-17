@@ -14,12 +14,12 @@ I built this site to present my IT and cybersecurity background in one place: my
 - **Light/dark theme toggle**
 - **Animated logo** that assembles my initials when the site first loads
 - **Click-to-enlarge** main image
-- **Image galleries** on the About Me and Internship pages
+- **Image galleries** on the About Me, Internship and Resume pages
 - **Working contact form** that sends messages to my email through the [Web3Forms](https://web3forms.com) API, with success and error feedback for the visitor (the form only reports success when the service confirms it, and a hidden spam-trap field catches bots)
 - **Accessible controls**: the menu and theme switch work with a keyboard and screen readers, there is a skip link, images have descriptive alt text, and the logo animation is turned off for visitors who prefer reduced motion
 - **Resume and credentials** available to view or download as PDFs
 - **Search and sharing basics**: a title and description for each page, link previews, a sitemap, and a custom 404 page
-- **Security headers** set in `.htaccess` (HTTPS only, a content security policy, and more)
+- **Security headers** set in `.htaccess` (HSTS, a content security policy, and more; the HTTP-to-HTTPS redirect is set at the host)
 
 ## Pages
 
@@ -46,7 +46,7 @@ Portfolio/
 ├── css/          # Stylesheets
 ├── docs/         # Resume, degree, and certificate PDFs
 ├── img/          # Images
-├── js/           # Scripts: contact form, image gallery, logo animation, main js file, picture overlay
+├── js/           # Scripts: contact form, image gallery, logo animation, main js file, early theme loader, picture overlay
 ├── pages/        # About Me, Projects, Resume, and Internship pages
 ├── index.html    # Home page
 ├── 404.html      # Page not found

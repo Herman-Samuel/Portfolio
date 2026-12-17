@@ -21,6 +21,7 @@
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,7 +47,7 @@
     <header>
         <!--Area at very top of page for logo and menu toggle button-->
         <div class="header-area">
-            <div class="header-logo"><a class="header-logo-link link" href="index.html"></a></div>
+            <div class="header-logo"><a class="header-logo-link link" href="index.html" aria-label="Home"></a></div>
             <div id="theme-container">
                 <p>Dark</p>
                 <button type="button" class="light-dark-toggle" role="switch" aria-checked="false" aria-label="Light mode"></button>
@@ -81,14 +82,14 @@
         </div>
         <div class="desktop-column">
             <div id="contactme">
-                <h1>Contact Me</h1>
+                <h2 class="contact-heading">Contact Me</h2>
                 <div id="responseMessage" role="status" aria-live="polite"></div> <!-- Display API response message -->
-                <form id="contactForm">
+                <form id="contactForm" method="post">
                     <input name="name" type="text" id="name" class="feedback-input" placeholder="Name" aria-label="Name" autocomplete="name" required />
                     <input name="email" type="email" id="email" class="feedback-input" placeholder="Email" aria-label="Email" autocomplete="email" required />
                     <textarea name="message" id="message" class="feedback-input" placeholder="Message" aria-label="Message" required></textarea>
                     <!-- Spam trap: hidden from people, Web3Forms rejects the message if a bot ticks it -->
-                    <input type="checkbox" name="botcheck" id="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="checkbox" name="botcheck" id="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">
                     <input type="submit" value="SUBMIT" />
                 </form>
             </div>
@@ -101,7 +102,7 @@
         <div class="footer">
             <p><a href="#name">Message Me Via The<br><strong>Contact Form</strong><br></a></p>
         </div>
-        <p>Site Designed & Developed by:<br>Samuel Herman</p>
+        <p>Site Designed &amp; Developed by:<br>Samuel Herman</p>
     </footer>
 
     <script src="js/main.js"></script>
