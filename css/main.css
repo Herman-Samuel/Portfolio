@@ -118,9 +118,19 @@ a:hover, a:focus, a:active {
     position: relative;
 }
 
-/* Held until the page has loaded and the tab is visible (see js/logo.js) */
-.logo-wrapper.logo-waiting,
-.logo-wrapper.logo-waiting * {
+/* The intro covers the page from the first frame when js/theme.js marks <html> with
+   "logo-intro". It stays paused, pieces off screen, until js/logo.js adds "logo-go"
+   (page loaded and tab visible), and js/logo.js removes both classes when it ends. */
+html.logo-intro .logo-wrapper {
+    display: flex;
+}
+
+html.logo-intro .logo-piece {
+    display: block;
+}
+
+html.logo-intro:not(.logo-go) .logo-wrapper,
+html.logo-intro:not(.logo-go) .logo-wrapper * {
     animation-play-state: paused;
 }
 
