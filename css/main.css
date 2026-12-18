@@ -118,6 +118,12 @@ a:hover, a:focus, a:active {
     position: relative;
 }
 
+/* Held until the page has loaded and the tab is visible (see js/logo.js) */
+.logo-wrapper.logo-waiting,
+.logo-wrapper.logo-waiting * {
+    animation-play-state: paused;
+}
+
 .logo-piece {
     background-color: var(--pageHeading);
     box-shadow: 2px 2px white;
@@ -200,7 +206,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-01 {
-    animation: piece01 1.5s ease forwards;
+    animation: piece01 2.2s ease forwards;
 }
 
 /* Animations for piece 2 */
@@ -223,7 +229,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-02 {
-    animation: piece02 1.5s ease forwards;
+    animation: piece02 2.2s ease forwards;
 }
 
 /* Animations for piece 3 */
@@ -246,7 +252,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-03 {
-    animation: piece03 1.5s ease forwards;
+    animation: piece03 2.2s ease forwards;
 }
 
 /* Animations for piece 4 */
@@ -269,7 +275,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-04 {
-    animation: piece04 1.5s ease forwards;
+    animation: piece04 2.2s ease forwards;
 }
 
 /* Animations for piece 5 */
@@ -292,7 +298,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-05 {
-    animation: piece05 1.5s ease forwards;
+    animation: piece05 2.2s ease forwards;
 }
 
 /* Animations for piece 6 */
@@ -315,7 +321,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-06 {
-    animation: piece06 1.5s ease forwards;
+    animation: piece06 2.2s ease forwards;
 }
 
 /* Animations for piece 7 */
@@ -338,7 +344,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-07 {
-    animation: piece07 1.5s ease forwards;
+    animation: piece07 2.2s ease forwards;
 }
 
 /* Animations for piece 8 */
@@ -361,7 +367,7 @@ a:hover, a:focus, a:active {
 }
 
 .piece-08 {
-    animation: piece08 1.5s ease forwards;
+    animation: piece08 2.2s ease forwards;
 }
 
 /* Animations for the letter S */
@@ -378,7 +384,7 @@ a:hover, a:focus, a:active {
 }
 
 .logo-s {
-    animation: logoS 1.5s ease forwards;
+    animation: logoS 2.2s ease forwards;
 }
 
 /* Animations for the letter H */
@@ -395,7 +401,7 @@ a:hover, a:focus, a:active {
 }
 
 .logo-h {
-    animation: logoH 1.5s ease forwards;
+    animation: logoH 2.2s ease forwards;
 }
 
 /* Animations for the background */
@@ -415,7 +421,7 @@ a:hover, a:focus, a:active {
 }
 
 .logo-wrapper {
-    animation: logoWrapper 1.5s ease forwards;
+    animation: logoWrapper 2.2s ease forwards;
 }
 
 /*HEADER AREA STYLES *****************************************************************************/

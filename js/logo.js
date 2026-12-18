@@ -52,12 +52,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }   
     
     if (shouldAnimationPlay) {
+        // Cover the page right away, but hold the animation (paused, pieces off screen)
+        // until the page has finished loading and the tab is visible. Otherwise a cached
+        // load or a background tab burns through the animation before anyone sees it.
+        getLogoWrapper.classList.add('logo-waiting');
         getLogoWrapper.style.display = 'flex';
-        setTimeout(function() {
-            for (let i = 0; i < getLogoPiece.length; i++) {
-                getLogoPiece[i].style.display = 'block';
-            }
-        }, 100);
+        for (let i = 0; i < getLogoPiece.length; i++) {
+            getLogoPiece[i].style.display = 'block';
+        }
+
+        let pageReady = document.readyState === 'complete';
+        let started = false;
+
+        const tryStart = () => {
+            if (started || !pageReady || document.visibilityState !== 'visible') return;
+            started = true;
+            // Two frames so the first frame is drawn before the clock starts
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                getLogoWrapper.classList.remove('logo-waiting');
+            }));
+        };
+
+        if (!pageReady) {
+            window.addEventListener('load', () => { pageReady = true; tryStart(); });
+            // Do not hold the page forever on a very slow connection
+            setTimeout(() => { pageReady = true; tryStart(); }, 4000);
+        }
+        document.addEventListener('visibilitychange', tryStart);
+        tryStart();
     }
 
     try {
