@@ -1,14 +1,16 @@
 # Server settings for the portfolio site (LiteSpeed/Apache reads this file).
 # Each block is wrapped so an unsupported module is skipped instead of breaking the site.
 
+# Do not show a list of files when someone opens a folder address
+Options -Indexes
+
 # Custom page for missing files
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
-    # Tell browsers to always use HTTPS for this site. Starts at 5 minutes so a mistake
-    # (for example a lapsed certificate) clears quickly. After the live site is confirmed
-    # to work over HTTPS, raise it to one year: max-age=31536000
-    Header always set Strict-Transport-Security "max-age=300"
+    # Tell browsers to always use HTTPS for this site for one year. The live site was
+    # confirmed to work over HTTPS on 2026-12-17 before this was raised from 5 minutes.
+    Header always set Strict-Transport-Security "max-age=31536000"
     # Do not guess file types
     Header always set X-Content-Type-Options "nosniff"
     # Send only the site address (not the full page address) to other sites
